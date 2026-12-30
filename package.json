@@ -1,14 +1,16 @@
 {
   "name": "@local/liquidwhale",
-  "version": "2.5.3",
+  "version": "2.6.0",
   "private": true,
   "description": "LiquidWhale — a whale liquid-glass full-app skin built with Rim Glass: edge refraction, dispersion, four ocean backgrounds, a local video backdrop, dark and light palettes, adjustable sidebar/content transparency and floating glass surfaces for the header, composer, menus and Settings.",
   "type": "module",
   "license": "MIT",
+  "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
@@ -20,6 +22,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "LICENSE",
+    "icon.svg",
     "assets",
     "README.md"
   ],

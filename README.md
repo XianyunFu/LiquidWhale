@@ -20,6 +20,7 @@ A liquid-glass skin for DeepSeek Harness. Real edge refraction and dispersion, f
 - 🌗 **Light and dark** — complete palettes for both, switchable in Settings.
 - 🈳 **Chinese / English** — settings page follows your system language, switchable anytime.
 - ⚡ **Built to stay smooth** — sliders commit on release, refraction rebuilds are throttled, backdrops are pre-scaled.
+- 🐋 **Whale-tail identity** — `icon.svg` is an original flat cyan-to-blue gradient vector mark for the plugin list; the Settings row uses the same silhouette in `currentColor`. No bitmap icons, shadows or glow.
 
 ## 📦 Install
 

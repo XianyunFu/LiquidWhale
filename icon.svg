@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="liquidwhale-tail-cyan-blue" x1="6" y1="4" x2="30" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#62E8FF"/>
+      <stop offset="0.48" stop-color="#22C4F4"/>
+      <stop offset="1" stop-color="#1C6FEA"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 31.65C17.25 25.8 15.6 21.15 10.2 17.1 7.05 14.4 4.35 10.8 3 5.4 8.85 7.05 13.95 9.75 18 13.95 22.05 9.75 27.15 7.05 33 5.4 31.65 10.8 28.95 14.4 25.8 17.1 20.4 21.15 18.75 25.8 18 31.65Z" fill="url(#liquidwhale-tail-cyan-blue)"/>
+</svg>
