@@ -1089,30 +1089,30 @@ window.__ModuleLoader__.load({
   -webkit-backdrop-filter: none !important;
 }
 [data-wg-float='settings'][data-wg-mode='dark'] {
-  --wg-float-alpha: 0.38;
-  --dsw-alias-settings-card-fill: rgb(7 28 45 / 0.44);
-  --dsw-alias-settings-card-stroke: rgba(196, 236, 250, 0.16);
-  --dsw-alias-bg-layer-1: rgb(8 30 47 / 0.4);
-  --dsw-alias-bg-layer-2: rgb(10 36 54 / 0.46);
-  --dsw-alias-bg-layer-3: rgb(18 58 80 / 0.5);
-  --dsw-alias-bg-module-platform: rgb(10 38 56 / 0.44);
+  --wg-float-alpha: 0.22;
+  --dsw-alias-settings-card-fill: rgb(7 28 45 / 0.28);
+  --dsw-alias-settings-card-stroke: rgba(196, 236, 250, 0.18);
+  --dsw-alias-bg-layer-1: rgb(8 30 47 / 0.24);
+  --dsw-alias-bg-layer-2: rgb(10 36 54 / 0.28);
+  --dsw-alias-bg-layer-3: rgb(18 58 80 / 0.32);
+  --dsw-alias-bg-module-platform: rgb(10 38 56 / 0.28);
 }
 [data-wg-float='settings'][data-wg-mode='light'] {
-  --wg-float-alpha: 0.54;
-  --dsw-alias-settings-card-fill: rgb(244 251 254 / 0.48);
+  --wg-float-alpha: 0.38;
+  --dsw-alias-settings-card-fill: rgb(244 251 254 / 0.36);
   --dsw-alias-settings-card-stroke: rgba(18, 88, 110, 0.16);
-  --dsw-alias-bg-layer-1: rgb(244 251 254 / 0.46);
-  --dsw-alias-bg-layer-2: rgb(233 245 250 / 0.5);
-  --dsw-alias-bg-layer-3: rgb(217 237 245 / 0.54);
-  --dsw-alias-bg-module-platform: rgb(233 246 251 / 0.5);
+  --dsw-alias-bg-layer-1: rgb(244 251 254 / 0.34);
+  --dsw-alias-bg-layer-2: rgb(233 245 250 / 0.38);
+  --dsw-alias-bg-layer-3: rgb(217 237 245 / 0.42);
+  --dsw-alias-bg-module-platform: rgb(233 246 251 / 0.38);
 }
 [data-wg-dialog-mask='settings'] {
-  background: rgba(1, 11, 21, 0.16) !important;
+  background: rgba(1, 11, 21, 0.06) !important;
   backdrop-filter: blur(1px) !important;
   -webkit-backdrop-filter: blur(1px) !important;
 }
 [data-wg-dialog-mask='settings'][data-wg-mode='light'] {
-  background: rgba(214, 241, 249, 0.14) !important;
+  background: rgba(214, 241, 249, 0.06) !important;
   backdrop-filter: blur(1px) !important;
   -webkit-backdrop-filter: blur(1px) !important;
 }
