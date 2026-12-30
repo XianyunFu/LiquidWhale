@@ -5,6 +5,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const NS = 'whaleGlass'
+    const BUILD_TAG = '2.7.4'
     const SKIN_STORAGE_KEY = 'dsh.whaleGlassSkin.enabled.v1'
     const LANGUAGE_STORAGE_KEY = 'dsh.liquidWhale.language.v1'
     const BG_TAIL_SRC = 'data:image/webp;base64,__BG_TAIL_DATA__'
@@ -231,9 +232,9 @@ window.__ModuleLoader__.load({
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--dsw-alias-border-l2);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 55%, transparent);
+  background: var(--dsw-alias-settings-card-fill);
 }
 .whaleGlassLanguageButton {
   margin: 0;
@@ -280,9 +281,9 @@ window.__ModuleLoader__.load({
   flex-wrap: wrap;
   gap: 14px;
   padding: 14px 16px;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 16px;
-  background: var(--dsw-alias-bg-layer-1);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
+  border-radius: var(--dsw-radius-xl);
+  background: var(--dsw-alias-settings-card-fill);
 }
 .whaleGlassSkinCopy {
   display: flex;
@@ -326,22 +327,22 @@ window.__ModuleLoader__.load({
 .whaleGlassSwitchTrack {
   position: relative;
   display: block;
-  width: 38px;
-  height: 22px;
+  width: 36px;
+  height: 20px;
   border-radius: 999px;
-  background: var(--dsw-alias-border-l4);
+  background: var(--dsw-alias-border-l3);
   transition: background 160ms ease;
 }
 .whaleGlassSwitchThumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 2px;
+  left: 2px;
   display: block;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--dsw-alias-bg-layer-1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  background: var(--dsw-alias-label-primary-foreground);
+  box-shadow: none;
   transition: transform 160ms ease;
 }
 .whaleGlassSwitch--on .whaleGlassSwitchTrack {
@@ -383,9 +384,9 @@ window.__ModuleLoader__.load({
   flex-direction: column;
   gap: 16px;
   padding: 14px 16px;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 16px;
-  background: var(--dsw-alias-bg-layer-1);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
+  border-radius: var(--dsw-radius-xl);
+  background: var(--dsw-alias-settings-card-fill);
 }
 .whaleGlassImageRow {
   display: flex;
@@ -455,9 +456,9 @@ window.__ModuleLoader__.load({
   display: inline-flex;
   align-items: center;
   padding: 8px 10px;
-  border: 1px solid var(--dsw-alias-border-l2);
-  border-radius: 8px;
-  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
   color: var(--dsw-alias-label-primary);
   font-size: 12px;
   line-height: 16px;
@@ -594,9 +595,9 @@ window.__ModuleLoader__.load({
   display: inline-flex;
   gap: 4px;
   padding: 3px;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 10px;
-  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-settings-card-fill);
 }
 .whaleGlassModeButton {
   margin: 0;
@@ -809,9 +810,9 @@ window.__ModuleLoader__.load({
   min-width: 0;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid var(--dsw-alias-border-l2);
-  border-radius: 9px;
-  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-settings-card-fill);
   color: var(--dsw-alias-label-primary);
   font: inherit;
   font-size: 12px;
@@ -828,9 +829,9 @@ window.__ModuleLoader__.load({
   flex: none;
   margin: 0;
   padding: 8px 10px;
-  border: 1px solid var(--dsw-alias-border-l2);
-  border-radius: 8px;
-  background: var(--dsw-alias-bg-layer-2);
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
   color: var(--dsw-alias-label-primary);
   font: inherit;
   font-size: 12px;
@@ -849,7 +850,7 @@ window.__ModuleLoader__.load({
   flex-direction: column;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px dashed var(--dsw-alias-border-l1);
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
 }
 .whaleGlassVideoHint {
   margin: 0;
@@ -1748,7 +1749,7 @@ window.__ModuleLoader__.load({
       return targets
     }
 
-    function syncFloatingGlass() {
+    function syncFloatingGlass(reconcileOnly = false) {
       if (!skinEnabled) {
         for (const [el, record] of floatingGlass) releaseFloatingGlass(el, record)
         floatingGlass.clear()
@@ -1764,9 +1765,22 @@ window.__ModuleLoader__.load({
           record = {kind: target.kind, fallbackRadius: target.fallbackRadius, extras: target.extras}
           floatingGlass.set(el, record)
           el.setAttribute('data-wg-float', target.kind)
-          applyFloatingOptics(el, record)
-          rimGlassAttach(el, RIM_GLASS_FALLBACK)
+          try {
+            applyFloatingOptics(el, record)
+            rimGlassAttach(el, RIM_GLASS_FALLBACK)
+          } catch (error) {
+            rimGlassDetach(el)
+            floatingGlass.delete(el)
+            el.removeAttribute('data-wg-float')
+            el.removeAttribute('data-wg-mode')
+            for (const name of FLOATING_OPTIC_VARS) el.style.removeProperty(name)
+            for (const extra of record.extras) {
+              for (const name of Object.keys(extra.attrs)) extra.el.removeAttribute(name)
+              if (extra.mode) extra.el.removeAttribute('data-wg-mode')
+            }
+          }
         } else {
+          if (reconcileOnly) continue
           record.extras = target.extras
           applyFloatingOptics(el, record)
           rimGlassRefresh(el, RIM_GLASS_FALLBACK)
@@ -2253,6 +2267,7 @@ window.__ModuleLoader__.load({
     const inject = ['slots', 'locale', 'theme']
 
     function apply(ctx) {
+      document.documentElement.setAttribute('data-wg-build', BUILD_TAG)
       const t = ctx.locale.bind(NS)
       ctx.effect(() => ctx.locale.register(NS, COPY), 'whale-glass: dictionaries')
       let disposePalette
@@ -2393,8 +2408,13 @@ window.__ModuleLoader__.load({
           attributes: true,
           attributeFilter: ['data-phase'],
         })
+        // Safety net: some portal mounts can escape the batched observer
+        // callback (e.g. a modal created while the renderer is throttled).
+        // Reconcile lightweight target presence a few times per second.
+        const sweep = setInterval(() => { syncFloatingGlass(true) }, 350)
         syncFloatingGlass()
         return () => {
+          clearInterval(sweep)
           observer.disconnect()
           if (scheduled !== null) cancelAnimationFrame(scheduled)
           unsubscribe()
@@ -2533,7 +2553,7 @@ window.__ModuleLoader__.load({
               ),
               h('p', {id: leadId, className: 'whaleGlassLead'}, t('lead')),
             ),
-            h('div', {className: 'whaleGlassSkinRow rim-glass'},
+            h('div', {className: 'whaleGlassSkinRow'},
               h('div', {className: 'whaleGlassSkinCopy'},
                 h('p', {className: 'whaleGlassSkinTitle'}, t('skinTitle')),
                 h('p', {className: 'whaleGlassSkinCaption'}, t('skinCaption')),
@@ -2560,7 +2580,7 @@ window.__ModuleLoader__.load({
                 h('h3', {id: oceanTitleId, className: 'whaleGlassSubTitle'}, t('oceanTitle')),
                 h('p', {className: 'whaleGlassSubCaption'}, t('oceanCaption')),
               ),
-              h('div', {className: 'whaleGlassOceanPanel rim-glass'},
+              h('div', {className: 'whaleGlassOceanPanel'},
                 h('div', {className: 'whaleGlassImageRow'},
                   h('span', {className: 'whaleGlassLabel'}, t('oceanImage')),
                   h('div', {
@@ -2704,7 +2724,7 @@ window.__ModuleLoader__.load({
                 h('h3', {id: workspaceTitleId, className: 'whaleGlassSubTitle'}, t('workspaceTitle')),
                 h('p', {className: 'whaleGlassSubCaption'}, t('workspaceCaption')),
               ),
-              h('div', {className: 'whaleGlassOceanPanel rim-glass'},
+              h('div', {className: 'whaleGlassOceanPanel'},
                 h('div', {className: 'whaleGlassRangeGrid'},
                   h(OceanRange, {label: t('sidebarTransparency'), value: ocean.sidebarTransparency, min: 0, max: 100, step: 1, unit: '%', onChange: (value) => setOceanPrefs({sidebarTransparency: value})}),
                   h(OceanRange, {label: t('mainTransparency'), value: ocean.mainTransparency, min: 0, max: 100, step: 1, unit: '%', onChange: (value) => setOceanPrefs({mainTransparency: value})}),
