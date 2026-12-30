@@ -1018,11 +1018,18 @@ window.__ModuleLoader__.load({
   --dsw-alias-bg-base: transparent;
   background: rgb(var(--wg-main-rgb) / var(--wg-main-alpha, 1)) !important;
 }
-/* The conversation pane keeps its refractive Rim Glass edge but paints no
-   border or highlight line; the boundary is defined by refraction alone. */
+/* The conversation pane keeps only its backdrop refraction. Its tinted fill,
+   border, box-shadow and both sheen pseudo-elements created a bright strip
+   where the pane's top edge peeked out above the conversation content, so
+   they are removed or made transparent here. */
 .whaleGlassLiquidPane.rim-glass {
   border-color: transparent !important;
   box-shadow: none !important;
+  background: transparent !important;
+}
+.whaleGlassLiquidPane::before,
+.whaleGlassLiquidPane::after {
+  display: none !important;
 }
 `
 

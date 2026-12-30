@@ -1,6 +1,6 @@
 {
   "name": "@local/liquidwhale",
-  "version": "2.6.2",
+  "version": "2.6.3",
   "private": true,
   "description": "LiquidWhale — a whale liquid-glass full-app skin built with Rim Glass: edge refraction, dispersion, four ocean backgrounds, a local video backdrop, dark and light palettes, adjustable sidebar/content transparency and floating glass surfaces for the header, composer, menus and Settings.",
   "type": "module",
