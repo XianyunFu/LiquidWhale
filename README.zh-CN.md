@@ -45,6 +45,8 @@ LiquidWhale 是 DeepSeek Harness（dsh）的皮肤插件。它在对话区上叠
 
 基于 [Rim Glass](https://github.com/XianyunFu/Rim-Glass) —— 带真实计算边缘折射的液态玻璃风格。
 
+已在 macOS 验证。Windows 与网页版未测试，欢迎提 issue。
+
 ## 📄 许可证
 
 MIT

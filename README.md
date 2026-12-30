@@ -45,6 +45,8 @@ LiquidWhale is a DeepSeek Harness (dsh) skin plugin. It layers a Rim Glass pane 
 
 Built with [Rim Glass](https://github.com/XianyunFu/Rim-Glass) — liquid-glass style with real computed edge refraction.
 
+Verified on macOS. Windows and web are untested — issues welcome.
+
 ## 📄 License
 
 MIT
