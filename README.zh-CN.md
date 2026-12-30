@@ -1,4 +1,4 @@
-# 🐋 LiquidWhale · 鲸鱼液态玻璃
+# 🐋 LiquidWhale · 鲸鱼液态玻璃 — DeepSeek Harness 液态玻璃皮肤
 
 [English](README.md) | **简体中文**
 

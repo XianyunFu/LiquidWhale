@@ -1,4 +1,4 @@
-# 🐋 LiquidWhale
+# 🐋 LiquidWhale — a liquid-glass skin for DeepSeek Harness
 
 **English** | [简体中文](README.zh-CN.md)
 
