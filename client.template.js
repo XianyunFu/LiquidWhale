@@ -1018,6 +1018,16 @@ window.__ModuleLoader__.load({
   --dsw-alias-bg-base: transparent;
   background: rgb(var(--wg-main-rgb) / var(--wg-main-alpha, 1)) !important;
 }
+/* The conversation pane keeps its refractive Rim Glass edge but uses a
+   hairline, low-alpha rim instead of the stock stacked white highlights. */
+.whaleGlassLiquidPane.rim-glass {
+  border-color: rgba(204, 236, 250, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 -1px 0 rgba(168, 236, 255, 0.03),
+    0 12px 30px rgba(16, 22, 36, 0.10) !important;
+}
 `
 
     // Floating glass for the conversation header, composer card, menus and the
@@ -1062,9 +1072,17 @@ window.__ModuleLoader__.load({
   padding: 8px 20px 8px 16px !important;
   --wg-float-alpha: 0.54;
   border-radius: 22px !important;
+  border-color: rgba(196, 236, 250, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--wg-float-shadow) !important;
 }
 [data-wg-float='header'][data-wg-mode='light'] {
   --wg-float-alpha: 0.6;
+  border-color: rgba(255, 255, 255, 0.46) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    var(--wg-float-shadow) !important;
 }
 [data-wg-float-host='conversation'] [data-conversation-scroll] {
   padding-top: 78px;
@@ -1718,7 +1736,11 @@ window.__ModuleLoader__.load({
     function collectFloatingTargets() {
       const targets = []
       for (const el of document.querySelectorAll('header[data-window-drag]')) {
-        const host = el.parentElement
+        // DSH slots sit between the conversation root and its <header> as a
+        // display:contents anchor (`div[data-slot="conversation.header"]`),
+        // so the direct parent is not the phase-bearing root. Find the real
+        // conversation root through that transparent anchor instead.
+        const host = el.closest('[data-phase]')
         if (host === null || host.getAttribute('data-phase') !== 'active') continue
         targets.push({
           el,
