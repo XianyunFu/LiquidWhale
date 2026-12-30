@@ -14,7 +14,7 @@ A liquid-glass skin for DeepSeek Harness. Real edge refraction and dispersion, f
 
 ## ✨ Features
 
-- 🪟 **Real glass, not frosted blur** — the composer, menus and Settings dialog float as translucent Rim Glass surfaces and refract the content behind them. The conversation header keeps its native in-flow position, and the transcript glass pane uses edge refraction without drawing a border line.
+- 🪟 **Real glass, not frosted blur** — the composer, menus and Settings dialog float as translucent Rim Glass surfaces and refract the content behind them. Inside Settings, both the outer panel and its cards use reduced-alpha fills so the backdrop stays visible through every layer. The conversation header keeps its native in-flow position, and the transcript glass pane uses edge refraction without drawing a border line.
 - 🌊 **Four ocean backgrounds** — whale tail, breach, dolphins, mother and calves. Or use your own image URL, local upload, or local video backdrop.
 - 🎚️ **Tunable optics** — refraction, dispersion, rim width, glass blur, background opacity / blur / zoom.
 - 🌗 **Light and dark** — complete palettes for both, switchable in Settings.
