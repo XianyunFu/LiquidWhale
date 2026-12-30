@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LiquidWhale",
+    "description": "LiquidWhale gives DeepSeek Harness a whale liquid-glass look built with Rim Glass: real edge refraction with subtle dispersion, four ocean backgrounds, a local video backdrop, and dark and light palettes. In Settings → LiquidWhale, choose a background, paste an image URL, upload a local image or video, tune opacity, blur, refraction, dispersion and bevel, and set the transparency of the left sidebar and right content area separately so the ocean shows through the whole workspace. The conversation header, composer, model dropdown, context menus and Settings dialog use the same live Rim Glass material, with refraction, dispersion and bevel driven by the existing sliders."
+  }
+}

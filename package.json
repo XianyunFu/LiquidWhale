@@ -1,0 +1,42 @@
+{
+  "name": "@local/liquidwhale",
+  "version": "2.5.3",
+  "private": true,
+  "description": "LiquidWhale — a whale liquid-glass full-app skin built with Rim Glass: edge refraction, dispersion, four ocean backgrounds, a local video backdrop, dark and light palettes, adjustable sidebar/content transparency and floating glass surfaces for the header, composer, menus and Settings.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.template.js",
+    "build.py",
+    "skin-tokens.json",
+    "skin-tokens-light.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "LICENSE",
+    "assets",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

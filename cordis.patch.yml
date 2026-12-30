@@ -1,0 +1,4 @@
+- insert:
+    - id: liquidwhale
+      name: '@local/liquidwhale'
+      config: {}
