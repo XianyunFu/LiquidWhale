@@ -1018,20 +1018,17 @@ window.__ModuleLoader__.load({
   --dsw-alias-bg-base: transparent;
   background: rgb(var(--wg-main-rgb) / var(--wg-main-alpha, 1)) !important;
 }
-/* The conversation pane keeps its refractive Rim Glass edge but uses a
-   hairline, low-alpha rim instead of the stock stacked white highlights. */
+/* The conversation pane keeps its refractive Rim Glass edge but paints no
+   border or highlight line; the boundary is defined by refraction alone. */
 .whaleGlassLiquidPane.rim-glass {
-  border-color: rgba(204, 236, 250, 0.14) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
-    inset 0 -1px 0 rgba(168, 236, 255, 0.03),
-    0 12px 30px rgba(16, 22, 36, 0.10) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 `
 
-    // Floating glass for the conversation header, composer card, menus and the
-    // Settings dialog. Every surface is attached to the same rimGlass runtime
+    // Floating glass for the composer card, menus and the Settings dialog.
+    // The conversation header stays in its native in-flow position.
+    // Every surface is attached to the same rimGlass runtime
     // as the conversation pane, so refraction, dispersion and bevel come from
     // the live Rim sliders rather than fixed values.
     const FLOATING_STYLES = `
@@ -1061,31 +1058,6 @@ window.__ModuleLoader__.load({
     inset 0 1px 0 var(--wg-float-highlight),
     inset 0 -1px 0 var(--wg-float-bottom),
     var(--wg-float-shadow) !important;
-}
-[data-wg-float='header'] {
-  position: absolute !important;
-  top: 10px !important;
-  right: 16px !important;
-  left: 16px !important;
-  z-index: 30 !important;
-  min-height: 0 !important;
-  padding: 8px 20px 8px 16px !important;
-  --wg-float-alpha: 0.54;
-  border-radius: 22px !important;
-  border-color: rgba(196, 236, 250, 0.16) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    var(--wg-float-shadow) !important;
-}
-[data-wg-float='header'][data-wg-mode='light'] {
-  --wg-float-alpha: 0.6;
-  border-color: rgba(255, 255, 255, 0.46) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    var(--wg-float-shadow) !important;
-}
-[data-wg-float-host='conversation'] [data-conversation-scroll] {
-  padding-top: 78px;
 }
 [data-wg-float='composer'] {
   --wg-float-alpha: 0.56;
@@ -1690,7 +1662,7 @@ window.__ModuleLoader__.load({
       syncWorkspaceMedia()
     }
 
-    const FLOATING_SELECTOR = 'header[data-window-drag], [data-composer-card], [data-menu-material="translucent"], [role="dialog"][aria-modal="true"][data-shortcut-modal="settings"]'
+    const FLOATING_SELECTOR = '[data-composer-card], [data-menu-material="translucent"], [role="dialog"][aria-modal="true"][data-shortcut-modal="settings"]'
     const FLOATING_OPTIC_VARS = [
       '--rim-glass-radius', '--rim-glass-refraction', '--rim-glass-bevel',
       '--rim-glass-blur', '--rim-glass-dispersion', '--rim-glass-saturate',
@@ -1735,20 +1707,6 @@ window.__ModuleLoader__.load({
 
     function collectFloatingTargets() {
       const targets = []
-      for (const el of document.querySelectorAll('header[data-window-drag]')) {
-        // DSH slots sit between the conversation root and its <header> as a
-        // display:contents anchor (`div[data-slot="conversation.header"]`),
-        // so the direct parent is not the phase-bearing root. Find the real
-        // conversation root through that transparent anchor instead.
-        const host = el.closest('[data-phase]')
-        if (host === null || host.getAttribute('data-phase') !== 'active') continue
-        targets.push({
-          el,
-          kind: 'header',
-          fallbackRadius: 22,
-          extras: [{el: host, attrs: {'data-wg-float-host': 'conversation'}}],
-        })
-      }
       for (const el of document.querySelectorAll('[data-composer-card]')) {
         targets.push({el, kind: 'composer', fallbackRadius: 28, extras: []})
       }
