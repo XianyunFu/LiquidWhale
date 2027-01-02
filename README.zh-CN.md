@@ -30,6 +30,9 @@ dsh plugin --profile web add github:XianyunFu/LiquidWhale
 
 重启 DeepSeek Harness，打开 **设置 → LiquidWhale**，开启整站皮肤。
 
+适配 DeepSeek Harness 0.4.0-rc.2（`engines.dsh: ^0.4.0-rc.2`）。DSH 升级后若皮肤未显示，请到 **设置 → LiquidWhale** 确认「整站皮肤」开关已开启。
+
+
 ## 🎛️ 设置
 
 全部在 **设置 → LiquidWhale** 里：

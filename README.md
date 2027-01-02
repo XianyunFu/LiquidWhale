@@ -30,6 +30,9 @@ dsh plugin --profile web add github:XianyunFu/LiquidWhale
 
 Restart DeepSeek Harness, then open **Settings → LiquidWhale** and turn on the whole-app skin.
 
+Compatible with DeepSeek Harness 0.4.0-rc.2 (`engines.dsh: ^0.4.0-rc.2`). After a DSH upgrade, if the skin is not showing, open **Settings → LiquidWhale** and confirm **Whole-app theme** is on.
+
+
 ## 🎛️ Settings
 
 Everything lives in **Settings → LiquidWhale**:

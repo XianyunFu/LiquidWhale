@@ -5,7 +5,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const NS = 'whaleGlass'
-    const BUILD_TAG = '2.7.4'
+    const BUILD_TAG = '2.7.5'
     const SKIN_STORAGE_KEY = 'dsh.whaleGlassSkin.enabled.v1'
     const LANGUAGE_STORAGE_KEY = 'dsh.liquidWhale.language.v1'
     const BG_TAIL_SRC = 'data:image/webp;base64,__BG_TAIL_DATA__'
